@@ -1,0 +1,6 @@
+#!/bin/sh
+# FONAT Verify (áruházi változat) Native Messaging host. A Chrome minimális környezettel indítja, ezért abszolút Python-útvonal kell.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+PY="${FONAT_VERIFY_PYTHON:-/opt/homebrew/bin/python3}"
+[ -x "$PY" ] || PY=/usr/bin/python3
+exec "$PY" -B "$DIR/run_host.py" 2>>"${TMPDIR:-/tmp}/fonat-verify-web-host.log"

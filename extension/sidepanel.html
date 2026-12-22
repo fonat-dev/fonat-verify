@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FONAT Verify</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="22" height="22">
+    <strong>FONAT Verify</strong>
+    <span class="tag" data-i18n="beta"></span>
+    <button id="settingsToggle" class="icon-btn" type="button" data-i18n-title="settings" aria-expanded="false">⚙</button>
+  </header>
+
+  <section id="chatgptCard" class="chatgpt-card">
+    <div class="row-inline">
+      <span id="chatgptState" class="small"></span>
+      <a id="chatgptUsage" class="source-link small" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer" data-i18n="chatgptManage" hidden></a>
+    </div>
+    <p id="chatgptWhy" class="small muted" data-i18n="chatgptWhy"></p>
+    <div class="row-inline">
+      <button id="chatgptLogin" type="button" class="cgpt-btn">Continue with ChatGPT</button>
+      <button id="chatgptLogout" type="button" data-i18n="chatgptLogout" hidden></button>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="segmented three" id="taskSeg" role="group" data-i18n-aria="task">
+      <button type="button" data-task="verify" class="active" data-i18n="taskVerify"></button>
+      <button type="button" data-task="analyze" data-i18n="taskAnalyze"></button>
+      <button type="button" data-task="both" data-i18n="taskBoth"></button>
+    </div>
+    <div class="segmented" id="modeSeg" role="group" data-i18n-aria="mode">
+      <button type="button" data-mode="quick" class="active" data-i18n="quick"></button>
+      <button type="button" data-mode="deep" data-i18n="deep"></button>
+    </div>
+  </section>
+
+  <section id="settings" class="settings" hidden>
+    <div class="row">
+      <label><span data-i18n="model"></span>
+        <input id="model" list="modelHints" autocomplete="off" spellcheck="false">
+        <datalist id="modelHints"></datalist>
+      </label>
+      <label><span data-i18n="language"></span>
+        <select id="lang">
+          <option value="auto" data-i18n="langAuto"></option>
+          <option value="hu">Magyar</option><option value="en">English</option><option value="de">Deutsch</option>
+          <option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option>
+          <option value="pl">Polski</option><option value="ro">Română</option><option value="sk">Slovenčina</option>
+          <option value="uk">Українська</option>
+        </select>
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" id="sendPage"> <span data-i18n="sendPage"></span></label>
+    <label class="check"><input type="checkbox" id="keepLog"> <span data-i18n="keepLog"></span></label>
+    <div class="runlog small muted"><span id="runlogInfo"></span><button id="runlogClear" type="button" data-i18n="runlogClear"></button></div>
+    <p class="muted small" data-i18n="runLogNote"></p>
+    <div id="hostStatus" class="muted small"></div>
+    <p class="muted small" data-i18n="macOnly"></p>
+  </section>
+
+  <section class="input">
+    <textarea id="text" rows="5" data-i18n-placeholder="placeholder"></textarea>
+    <div class="input-foot">
+      <span id="charCount" class="muted"></span>
+      <button id="verify" class="primary" type="button" data-i18n="verify"></button>
+    </div>
+  </section>
+
+  <div id="status" class="status" hidden></div>
+  <div id="error" class="error" role="alert" hidden><span id="errorText"></span><a id="errorAction" class="error-action" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer" data-i18n="chatgptManage" hidden></a></div>
+
+  <section id="results" hidden>
+    <div id="analysis" class="analysis" hidden></div>
+    <div id="summary" class="summary"></div>
+    <ol id="claims" class="claims"></ol>
+    <div id="recheckBox" class="recheck" hidden>
+      <p class="small" id="recheckText"></p>
+      <p class="small muted" data-i18n="recheckPrivacy"></p>
+      <button id="recheckBtn" type="button"></button>
+      <span id="recheckStatus" class="muted small"></span>
+    </div>
+    <div class="actions">
+      <button id="shareBtn" type="button" class="primary" data-i18n="share"></button>
+      <button id="copyMd" type="button" data-i18n="copyMarkdown"></button>
+    </div>
+    <p id="shareNote" class="muted small" data-i18n="shareNote"></p>
+    <p id="meta" class="muted small"></p>
+    <p class="muted small" data-i18n="disclaimer"></p>
+  </section>
+
+  <div id="consent" class="modal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" hidden>
+    <div class="modal-box">
+      <h2 id="consentTitle" data-i18n="consentTitle"></h2>
+      <p class="small" data-i18n="consentPlan"></p>
+      <ul>
+        <li data-i18n="consentData1"></li>
+        <li data-i18n="consentData2"></li>
+        <li data-i18n="consentData3"></li>
+      </ul>
+      <div class="row-inline">
+        <a class="source-link small" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer" data-i18n="chatgptManage"></a>
+        <button id="consentOk" class="primary" type="button" data-i18n="consentOk"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="browsercheck.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

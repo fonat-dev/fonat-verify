@@ -1,0 +1,10 @@
+# FONAT Verify bővítmény-azonosítók, amelyek hívhatják a segédprogramot (egy sor = egy azonosító, 32 betű a–p).
+# Extension IDs allowed to call the helper (one per line).
+#
+# Fejlesztői / helyi telepítésű változat (a manifest "key" mezőjéből; a FONAT_Verify_extension_*_local.zip ezt használja):
+dnhhgkjpffbnbbphfmlchlkpdncamdlo
+#
+# Chrome Web Store-azonosító (első feltöltés: 2026-12-22, FONAT Verify):
+bcahcplipjlidmgieiokabbohlnmibmm
+#
+# Microsoft Edge Add-ons-azonosító: a megszerzése után ide kerül.

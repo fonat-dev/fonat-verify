@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "FONAT Verify",
+  "short_name": "FONAT Verify",
+  "version": "0.3.3",
+  "description": "Check and analyse selected text with your own ChatGPT plan. FONAT re-fetches sources to check that cited quotes appear on the page.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwFophi4URjNPfyPmJbPGQGLQUo0wadivw7OWdlR8QMsQbBR+rvoEjET/4NomONFrIwY6qZcDrN84uzji9jx8WvXH0dGv/fu6KCHlvRkYA0+rOdFzCpJGM7wYeUcAhWUWDnKH7GWd4XSo2yupCRB4T5F2UPtJCHAS4gf7lz21lRZbuu/CML9y9PwyuHbt0JEftmsfW6bBGfDlj0QbG9ZrD+IaOa6MXgVc7Bs4HJKvb3Zazkrw9GSSoet3FSZiMzRi3ybHxv4fUrQZEf+mVqeZQUEo6ciCSDt1EG5JX0jRMA9wKXgjF58mSwvsxeBJeD8IdvNrT61dA4/zd+22S9l6VQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "contextMenus",
+    "storage",
+    "nativeMessaging",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "FONAT Verify",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "optional_permissions": [
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
+}

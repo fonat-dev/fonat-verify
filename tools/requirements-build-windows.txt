@@ -1,0 +1,6 @@
+# Csak a Windows-os segédprogram-csomag építéséhez, külön venvben (lásd tools/build_windows_helper.py).
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+altgraph==0.17.5
+pefile
+pywin32-ctypes

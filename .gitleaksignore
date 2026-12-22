@@ -1,0 +1,2 @@
+# the "key" field in the manifest is the extension public key (fixes the extension ID); not a secret
+extension/manifest.json:generic-api-key:7
