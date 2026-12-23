@@ -4,6 +4,11 @@ Check the claims in text you select, with your own ChatGPT plan. FONAT then re-f
 
 *Own your tools. Bring your own AI. Stay in control.*
 
+## Install
+- **Microsoft Edge:** [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/lbhokdiipinabmpmijcekndoddfdmmpf)
+- **Chrome and Brave:** the Chrome Web Store version is in review. Until then, see [Install from source](#install-from-source).
+- **The helper app** (needed in every browser): https://verify.fonat.dev/download/
+
 ## What it does
 - **Fact-check:** lists the checkable claims in the selected text and asks the model to find sources.
 - **Analysis:** genre, apparent purpose, risk of being misled, and persuasion techniques with verbatim quotes, which FONAT also checks against the input.
